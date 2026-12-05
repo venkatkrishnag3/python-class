@@ -1,16 +1,16 @@
-# class LowBatteryError(Exception):
-#     """Raised when battery is too low to start a mission."""
-#
-# def start_mission(battery):
-#     if battery < 10:
-#         raise LowBatteryError(f"battery at {battery}%")
-#     print(f"mission started at ({battery}%)")
-#
-# start_mission(85)
-# try:
-#     start_mission(7)
-# except LowBatteryError as error:
-#     print("aborted:", error)
+class LowBatteryError(Exception):
+    """Raised when battery is too low to start a mission."""
+
+def start_mission(battery):
+    if battery < 10:
+        raise LowBatteryError(f"battery at {battery}%")
+    print(f"mission started at ({battery}%)")
+
+start_mission(85)
+try:
+    start_mission(7)
+except LowBatteryError as error:
+    print("aborted:", error)
 #--------------------------------------------------------------------
 class RobotError(Exception):
     """Base class for every robot fault."""
